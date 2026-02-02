@@ -1,50 +1,144 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
 
 export default function Home() {
+  const [input, setInput] = useState("");
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-purple-900 via-black to-blue-900">
-      <main className="flex flex-col items-center justify-center gap-8 px-8 text-center">
-        <div className="relative w-48 h-48 mb-4">
-          <Image
-            src="/openclaw-logo.svg"
-            alt="OpenClaw Logo"
-            fill
-            className="object-contain"
-            priority
-          />
+    <div className="min-h-screen bg-black text-white font-sans">
+      {/* Left Sidebar */}
+      <div className="fixed left-0 top-0 bottom-0 w-16 flex flex-col items-center py-4 border-r border-white/10">
+        {/* Gemini Logo */}
+        <div className="w-10 h-10 mb-8">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="url(#gemini-gradient)"/>
+            <defs>
+              <linearGradient id="gemini-gradient" x1="12" y1="2" x2="12" y2="22">
+                <stop stopColor="#4facfe"/>
+                <stop offset="1" stopColor="#00f2fe"/>
+                <stop offset="0.5" stopColor="#a18cd1"/>
+                <stop offset="0.5" stopColor="#fbc2eb"/>
+              </linearGradient>
+            </defs>
+          </svg>
         </div>
         
-        <h1 className="text-6xl font-bold text-white tracking-tight">
-          OpenClaw
-        </h1>
+        {/* Nav Items */}
+        <nav className="flex flex-col gap-4 flex-1">
+          <button className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4"/>
+            </svg>
+          </button>
+        </nav>
         
-        <p className="text-xl text-gray-300 max-w-2xl">
-          Your AI Assistant with Superpowers 🦞
-        </p>
-        
-        <div className="flex gap-4 mt-4">
-          <a
-            className="flex h-12 items-center justify-center rounded-full bg-white px-8 text-black font-medium transition-colors hover:bg-gray-200"
-            href="https://github.com/openclaw/openclaw"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
-          <a
-            className="flex h-12 items-center justify-center rounded-full border border-white/30 px-8 text-white font-medium transition-colors hover:bg-white/10"
-            href="https://docs.openclaw.ai"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        {/* User Avatar */}
+        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center text-sm font-medium">
+          岗
         </div>
-        
-        <div className="mt-8 text-sm text-gray-500">
-          Built with Next.js + Tailwind CSS
-        </div>
-      </main>
+      </div>
+
+      {/* Main Content */}
+      <div className="ml-16 min-h-screen flex flex-col">
+        {/* Header */}
+        <header className="px-8 py-6">
+          <h1 className="text-2xl font-normal">gangmin，你好</h1>
+        </header>
+
+        {/* Center Content */}
+        <main className="flex-1 flex flex-col items-center justify-center px-8">
+          {/* Main Question */}
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-normal text-white mb-2">
+              需要我为你做些什么？
+            </h2>
+          </div>
+
+          {/* Input Box */}
+          <div className="w-full max-w-3xl">
+            <div className="relative">
+              <input
+                type="text"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="问问 Gemini 3"
+                className="w-full bg-[#1E1E1E] text-white rounded-3xl px-6 py-4 pr-32 text-lg placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+              />
+              
+              {/* Left Icons */}
+              <div className="absolute left-4 top-1/2 -translate-y-1/2 flex items-center gap-3">
+                <button className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors">
+                  <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4"/>
+                  </svg>
+                </button>
+                <button className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors">
+                  <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                  </svg>
+                </button>
+              </div>
+
+              {/* Right Icons */}
+              <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-2">
+                <button className="flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 text-xs font-medium hover:opacity-90 transition-opacity">
+                  <span>Pro</span>
+                  <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </button>
+                <button className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors">
+                  <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            {/* Quick Actions */}
+            <div className="mt-4 flex flex-wrap gap-2 justify-center">
+              <button className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#1E1E1E] text-sm text-gray-300 hover:bg-white/10 transition-colors">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                制作图片
+              </button>
+              <button className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#1E1E1E] text-sm text-gray-300 hover:bg-white/10 transition-colors">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+                创作视频
+              </button>
+              <button className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#1E1E1E] text-sm text-gray-300 hover:bg-white/10 transition-colors">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                </svg>
+                随便写点什么
+              </button>
+              <button className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#1E1E1E] text-sm text-gray-300 hover:bg-white/10 transition-colors">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                </svg>
+                帮我学习
+              </button>
+              <button className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#1E1E1E] text-sm text-gray-300 hover:bg-white/10 transition-colors">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+                给我的一天注入活力
+              </button>
+            </div>
+          </div>
+        </main>
+
+        {/* Footer */}
+        <footer className="px-8 py-4 text-center">
+          <p className="text-xs text-gray-500">
+            可能会显示不准确的信息，请核实重要内容。
+          </p>
+        </footer>
+      </div>
     </div>
   );
 }
