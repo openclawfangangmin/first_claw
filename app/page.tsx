@@ -57,42 +57,49 @@ export default function Home() {
 
           {/* Input Box */}
           <div className="w-full max-w-3xl">
-            <div className="relative">
-              <input
-                type="text"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                placeholder="问问 Gemini 3"
-                className="w-full bg-[#1E1E1E] text-white rounded-3xl px-6 py-4 pr-32 text-lg placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
-              />
-              
-              {/* Left Icons */}
-              <div className="absolute left-4 top-1/2 -translate-y-1/2 flex items-center gap-3">
-                <button className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors">
-                  <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4"/>
-                  </svg>
-                </button>
-                <button className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors">
-                  <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
-                  </svg>
-                </button>
+            <div className="relative bg-[#1E1E1E] rounded-3xl overflow-hidden">
+              {/* Top: Placeholder text */}
+              <div className="px-6 pt-4 pb-2">
+                <input
+                  type="text"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  placeholder="问问 Gemini 3"
+                  className="w-full bg-transparent text-white text-lg placeholder-gray-400 focus:outline-none"
+                />
               </div>
+              
+              {/* Bottom: Icons row */}
+              <div className="flex items-center justify-between px-4 pb-3">
+                {/* Left Icons */}
+                <div className="flex items-center gap-3">
+                  <button className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors">
+                    <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4"/>
+                    </svg>
+                  </button>
+                  <button className="flex items-center gap-1 px-2 py-1 rounded-full hover:bg-white/10 transition-colors">
+                    <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                    </svg>
+                    <span className="text-xs text-gray-400">工具</span>
+                  </button>
+                </div>
 
-              {/* Right Icons */}
-              <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-2">
-                <button className="flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 text-xs font-medium hover:opacity-90 transition-opacity">
-                  <span>Pro</span>
-                  <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7"/>
-                  </svg>
-                </button>
-                <button className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors">
-                  <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
-                  </svg>
-                </button>
+                {/* Right Icons */}
+                <div className="flex items-center gap-2">
+                  <button className="flex items-center gap-1 px-2 py-1 rounded-full hover:bg-white/10 transition-colors">
+                    <span className="text-xs text-white font-medium">Pro</span>
+                    <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7"/>
+                    </svg>
+                  </button>
+                  <button className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors">
+                    <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+                    </svg>
+                  </button>
+                </div>
               </div>
             </div>
 
